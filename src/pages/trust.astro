@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import CapabilitiesGrid from '../components/sections/CapabilitiesGrid.astro';
+import PhotoStatement from '../components/sections/PhotoStatement.astro';
+import DataTable from '../components/sections/DataTable.astro';
+import MapBeside from '../components/sections/MapBeside.astro';
+import UptimeBlock from '../components/sections/UptimeBlock.astro';
+import DocumentsList from '../components/sections/DocumentsList.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/trust.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHero html={pageData.blocks[0].html} />
+  <CapabilitiesGrid html={pageData.blocks[1].html} />
+  <PhotoStatement html={pageData.blocks[2].html} />
+  <DataTable html={pageData.blocks[3].html} />
+  <MapBeside html={pageData.blocks[4].html} />
+  <UptimeBlock html={pageData.blocks[5].html} />
+  <DataTable html={pageData.blocks[6].html} />
+  <CapabilitiesGrid html={pageData.blocks[7].html} />
+  <DocumentsList html={pageData.blocks[8].html} />
+  <ClosingCtaBand html={pageData.blocks[9].html} />
+</BaseLayout>

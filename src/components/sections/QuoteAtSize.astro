@@ -1,0 +1,15 @@
+---
+/**
+ * Large Customer Quote
+ * Category: Customers & Social Proof
+ * Aliases: quote, testimonial, pull quote
+ * Default source route: /industry/automotive
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_quote-at-size\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-bottom\"><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-span-10\"><figure><blockquote class=\"quote-at-size_quote\">“<span>We used to learn about a typhoon from the news. Now we learn about it from the plan — nine days before it reaches a line.</span>”</blockquote><figcaption class=\"quote-at-size_wrap\"><span>Mats Lindqvist</span> <span class=\"quote-at-size_label\">· <span>Chief Supply Chain Officer</span>, <span>Norrvik Automotive</span></span></figcaption></figure></div><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-end\"><b class=\"quote-at-size_label-monument\"><span class=\"count-figure_label\">−31%</span><span aria-hidden=\"true\"><span data-count-to=\"\">−31%</span></span></b><span class=\"quote-at-size_label-muted\">line stoppages from part shortages</span><a href=\"/customer-story/norrvik-automotive\" class=\"text-link_link-block-strong w-inline-block\"><span class=\"text-link_label\">Read the story</span><div aria-hidden=\"true\" class=\"icon-row w-embed\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" style=\"transition-property: transform, translate, scale, rotate, opacity, height, clip-path, color, background-color, border-color; transition-duration: 0.72s; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1)\"><path d=\"M4 12h15 M13 6l6 6-6 6\" vector-effect=\"non-scaling-stroke\"></path></svg></div></a></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

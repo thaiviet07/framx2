@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroMonument from '../components/sections/HeroMonument.astro';
+import PhotoBelt from '../components/sections/PhotoBelt.astro';
+import StatementBand from '../components/sections/StatementBand.astro';
+import PlatformMonument from '../components/sections/PlatformMonument.astro';
+import ProductIndex from '../components/sections/ProductIndex.astro';
+import StoryMonument from '../components/sections/StoryMonument.astro';
+import OutcomesIntelligence from '../components/sections/OutcomesIntelligence.astro';
+import WorldMonument from '../components/sections/WorldMonument.astro';
+import IndustryStrips from '../components/sections/IndustryStrips.astro';
+import CustomerMonument from '../components/sections/CustomerMonument.astro';
+import TrustMonument from '../components/sections/TrustMonument.astro';
+import ClosingBlocks from '../components/sections/ClosingBlocks.astro';
+import pageData from '../data/pages/home-monument-dark.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <HeroMonument html={pageData.blocks[0].html} />
+  <PhotoBelt html={pageData.blocks[1].html} />
+  <StatementBand html={pageData.blocks[2].html} />
+  <PlatformMonument html={pageData.blocks[3].html} />
+  <ProductIndex html={pageData.blocks[4].html} />
+  <StoryMonument html={pageData.blocks[5].html} />
+  <OutcomesIntelligence html={pageData.blocks[6].html} />
+  <WorldMonument html={pageData.blocks[7].html} />
+  <IndustryStrips html={pageData.blocks[8].html} />
+  <CustomerMonument html={pageData.blocks[9].html} />
+  <TrustMonument html={pageData.blocks[10].html} />
+  <ClosingBlocks html={pageData.blocks[11].html} />
+</BaseLayout>

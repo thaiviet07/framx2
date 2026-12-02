@@ -1,0 +1,15 @@
+---
+/**
+ * Design System Style Section
+ * Category: Design System
+ * Aliases: style guide, tokens, typography, buttons
+ * Default source route: /style-guide
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_style-section\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-responsive\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading\">Tags.</h2><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-responsive\"><p class=\"section-head_text\">What a heading, a paragraph or a Rich Text field wears without a class of its own.</p></div></div><div class=\"style-section_wrap\"><div class=\"tag-samples_stack\"><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6><div class=\"tag-samples_text\">A paragraph, as a Rich Text field sets it: light, in the muted grey, at the width of a line. <a href=\"/platform\" class=\"tag-samples_link\">A link</a> takes the colour of the words.</div><blockquote>A quote, set apart at the size of a figure.</blockquote><ul><li class=\"tag-samples_item\">An item in a list</li><li class=\"tag-samples_item\">Another item in the list</li></ul><ol><li class=\"tag-samples_item\">A first step</li><li class=\"tag-samples_item\">A second step</li></ol><figure class=\"tag-samples_figure\"><img src=\"/assets/images/d98cfcefab-6af2297583f6fdac20ffb077_557b6e42f5babee6cd093a87e83cae30_port-aerial.avif\" loading=\"lazy\" width=\"1620\" height=\"1079\" alt=\"Containers stacked in a yard, seen from above.\" class=\"tag-samples_image\"><figcaption class=\"tag-samples_text-figure-caption\">A figure caption, under its photograph.</figcaption></figure><label class=\"tag-samples_label\">A label, over every field</label></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

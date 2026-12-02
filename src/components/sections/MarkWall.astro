@@ -1,0 +1,15 @@
+---
+/**
+ * Customer Logo Mark Wall
+ * Category: Customers & Social Proof
+ * Aliases: logos, logo wall, customer logos
+ * Default source route: /customers
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_mark-wall\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-responsive\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading\">And 2,394 more.</h2><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-responsive\"><p class=\"section-head_text\">A few of them, by name.</p></div></div><ul data-assemble-how=\"rise\" role=\"list\" class=\"shell_list-responsive w-list-unstyled\"><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-bold\">Norrvik Automotive</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-in-item\">Marlow &amp; Reid</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-second\">Veranth Pharma</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-third\">Kaiden Electronics</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-fourth\">Tornvale Industrial</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-fifth\">Brightfold Foods</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-in-item\">Teller &amp; Voss</span></li><li data-assemble=\"true\" class=\"mark-wall_item-lead\"><span class=\"customer-mark_label-sixth\">Stellwick</span></li></ul></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

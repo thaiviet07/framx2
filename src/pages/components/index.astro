@@ -1,0 +1,648 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import SectionRenderer from '../../components/studio/SectionRenderer.astro';
+import {
+  LEGO_COMPONENTS,
+  COMPONENT_CATEGORIES,
+} from '../../data/components-registry';
+---
+<StudioLayout
+  title="Helden · Component Catalog (Lego Builder)"
+  description="Browse all reusable Helden Astro components live with their names, aliases, and Lego page prompt builder."
+>
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a href="/components" class="studio-brand">
+          <span class="studio-brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="studio-brand-title">Helden · Component Library</span>
+        </a>
+        <span class="studio-badge studio-badge-cobalt" id="visible-count">
+          {LEGO_COMPONENTS.length} Components
+        </span>
+      </div>
+
+      <div class="studio-controls">
+        <input
+          type="search"
+          id="component-search"
+          class="studio-search-input"
+          placeholder='Search components (e.g. "contact sales", "cta", "pricing", "timeline")…'
+          aria-label="Search components"
+        />
+      </div>
+
+      <nav class="studio-nav" aria-label="Studio navigation">
+        <button type="button" id="theme-toggle" class="studio-btn">
+          Theme: <strong id="theme-label">Light</strong>
+        </button>
+        <a href="/sitemap" class="studio-btn">Sitemap</a>
+        <a href="/" class="studio-btn studio-btn-primary">Live Site →</a>
+      </nav>
+    </div>
+
+    <div class="studio-catbar">
+      <div class="studio-catbar-inner" role="tablist" aria-label="Component categories">
+        {COMPONENT_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            class={`studio-cat-pill ${idx === 0 ? 'is-active' : ''}`}
+            data-category={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <section class="studio-intro">
+    <div class="studio-intro-inner">
+      <div>
+        <h1 class="studio-intro-title">Every Lego component, rendered live with its name.</h1>
+        <p class="studio-intro-desc">
+          Pick components below with <strong>+ Add to Page</strong> to assemble an ordered prompt,
+          or reference any component name/alias directly when asking to build a new page.
+        </p>
+      </div>
+      <div class="studio-quick-index">
+        {LEGO_COMPONENTS.map((comp) => (
+          <a href={`#${comp.slug}`} class="studio-jump-chip" data-jump-slug={comp.slug}>
+            <span class="studio-jump-num">{String(comp.number).padStart(2, '0')}</span>
+            <span>{comp.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <main id="lego-catalog" class="studio-catalog">
+    {LEGO_COMPONENTS.map((comp) => {
+      const searchText = [
+        comp.name,
+        comp.componentName,
+        comp.slug,
+        comp.category,
+        comp.description,
+        ...comp.aliases,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return (
+        <article
+          id={comp.slug}
+          class="lego-card"
+          data-category={comp.category}
+          data-search={searchText}
+          data-slug={comp.slug}
+          data-name={comp.name}
+          data-component-name={comp.componentName}
+        >
+          <div class="lego-card-bar">
+            <div class="lego-card-meta">
+              <span class="lego-num">{String(comp.number).padStart(2, '0')}</span>
+              <div>
+                <div class="lego-title-row">
+                  <h2 class="lego-title">{comp.name}</h2>
+                  <code class="lego-code">&lt;{comp.componentName} /&gt;</code>
+                  <span class="lego-cat-tag">{comp.category}</span>
+                </div>
+                <p class="lego-desc">
+                  {comp.description}
+                  <span class="lego-aliases">
+                    Aliases: {comp.aliases.map((a) => `"${a}"`).join(', ')}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <div class="lego-card-actions">
+              <span class="lego-used-count" title={`Used on: ${comp.usedOn.join(', ')}`}>
+                Used on {comp.usedOn.length} {comp.usedOn.length === 1 ? 'page' : 'pages'}
+              </span>
+              <a href={`/components/${comp.slug}`} class="studio-btn studio-btn-light">
+                Solo View ↗
+              </a>
+              <button
+                type="button"
+                class="studio-btn studio-btn-primary js-add-lego"
+                data-slug={comp.slug}
+                data-name={comp.name}
+                data-component-name={comp.componentName}
+              >
+                + Add to Page
+              </button>
+            </div>
+          </div>
+
+          <div class="lego-preview-frame">
+            <div class="lego-preview">
+              <SectionRenderer componentName={comp.componentName} />
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </main>
+
+  <aside id="builder-dock" class="builder-dock is-hidden" aria-label="Lego Page Builder">
+    <div class="builder-dock-inner">
+      <div class="builder-dock-top">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <span class="studio-badge studio-badge-cobalt">Lego Page Builder</span>
+          <label class="builder-route-label">
+            Page route:
+            <input
+              type="text"
+              id="builder-route-input"
+              value="/new-page"
+              class="builder-route-input"
+            />
+          </label>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="builder-clear" class="studio-btn">Clear</button>
+          <button type="button" id="builder-copy" class="studio-btn studio-btn-primary">
+            Copy Page Prompt
+          </button>
+        </div>
+      </div>
+      <div id="builder-chips" class="builder-chips"></div>
+      <pre id="builder-prompt-preview" class="builder-prompt-preview"></pre>
+    </div>
+  </aside>
+
+  <style>
+    .studio-controls {
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+
+    .studio-search-input {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #1b1f28;
+      color: #fff;
+      border: 1px solid var(--studio-line);
+      border-radius: 0;
+      outline: none;
+    }
+
+    .studio-search-input:focus {
+      border-color: var(--studio-cobalt);
+    }
+
+    .studio-catbar {
+      border-top: 1px solid var(--studio-line);
+      background: #161920;
+    }
+
+    .studio-catbar-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .studio-cat-pill {
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--studio-muted);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .studio-cat-pill:hover {
+      color: #fff;
+      background: #232732;
+    }
+
+    .studio-cat-pill.is-active {
+      background: var(--studio-cobalt);
+      color: #fff;
+      border-color: var(--studio-cobalt);
+    }
+
+    .studio-intro {
+      background: #fff;
+      border-bottom: 1px solid var(--studio-border);
+      padding: 28px 24px;
+    }
+
+    .studio-intro-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .studio-intro-title {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #111318;
+    }
+
+    .studio-intro-desc {
+      margin: 0;
+      font-size: 15px;
+      color: #525866;
+      max-width: 72ch;
+    }
+
+    .studio-quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .studio-jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      background: #f5f6f8;
+      border: 1px solid #d8dce3;
+      color: #111318;
+      text-decoration: none;
+    }
+
+    .studio-jump-chip:hover {
+      border-color: #1739e6;
+      color: #1739e6;
+    }
+
+    .studio-jump-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: #666d7a;
+    }
+
+    .studio-catalog {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 28px 24px 160px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .lego-card {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #cfd5df;
+      box-shadow: 0 4px 18px rgba(17, 19, 24, 0.04);
+      scroll-margin-top: 130px;
+    }
+
+    .lego-card.is-hidden {
+      display: none;
+    }
+
+    .lego-card-bar {
+      padding: 16px 20px;
+      background: #fff;
+      border-bottom: 1px solid #d8dce3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lego-card-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1 1 540px;
+    }
+
+    .lego-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #111318;
+      color: #fff;
+    }
+
+    .lego-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .lego-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #111318;
+      letter-spacing: -0.01em;
+    }
+
+    .lego-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 2px 7px;
+      background: #eef1ff;
+      color: #1739e6;
+      border: 1px solid #c9d3ff;
+    }
+
+    .lego-cat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      background: #f2f4f7;
+      color: #525866;
+      border: 1px solid #d8dce3;
+    }
+
+    .lego-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #525866;
+      line-height: 1.45;
+    }
+
+    .lego-aliases {
+      display: inline-block;
+      margin-left: 8px;
+      color: #666d7a;
+      font-size: 12px;
+    }
+
+    .lego-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lego-used-count {
+      font-size: 12px;
+      color: #666d7a;
+    }
+
+    .lego-preview-frame {
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .lego-preview {
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .lego-preview.theme-dark {
+      background: #111318;
+      color: #fff;
+    }
+
+    .builder-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      background: #111318;
+      color: #fff;
+      border-top: 2px solid #1739e6;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .builder-dock.is-hidden {
+      display: none;
+    }
+
+    .builder-dock-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .builder-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .builder-route-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #a1a7b3;
+    }
+
+    .builder-route-input {
+      padding: 5px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: #1b1f28;
+      color: #fff;
+      border: 1px solid #303645;
+      width: 190px;
+    }
+
+    .builder-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .builder-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      background: #1b1f28;
+      border: 1px solid #303645;
+      font-size: 12px;
+    }
+
+    .builder-chip-btn {
+      background: none;
+      border: none;
+      color: #a1a7b3;
+      cursor: pointer;
+      padding: 0 3px;
+      font-size: 12px;
+    }
+
+    .builder-chip-btn:hover {
+      color: #fff;
+    }
+
+    .builder-prompt-preview {
+      margin: 0;
+      padding: 8px 12px;
+      background: #0b0d11;
+      border: 1px solid #262a35;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #dce2f2;
+      white-space: pre-wrap;
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const searchInput = document.getElementById('component-search');
+      const catButtons = Array.from(document.querySelectorAll('.studio-cat-pill'));
+      const cards = Array.from(document.querySelectorAll('.lego-card'));
+      const countEl = document.getElementById('visible-count');
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const previews = Array.from(document.querySelectorAll('.lego-preview'));
+
+      let activeCategory = 'All';
+      let isDark = false;
+
+      const applyFilters = () => {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        let shown = 0;
+        cards.forEach((card) => {
+          const cat = card.getAttribute('data-category') || '';
+          const text = card.getAttribute('data-search') || '';
+          const catMatch = activeCategory === 'All' || cat === activeCategory;
+          const qMatch = !q || text.includes(q);
+          const visible = catMatch && qMatch;
+          card.classList.toggle('is-hidden', !visible);
+          if (visible) shown += 1;
+        });
+        if (countEl) {
+          countEl.textContent = `${shown} of ${cards.length} Components`;
+        }
+      };
+
+      searchInput?.addEventListener('input', applyFilters);
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category') || 'All';
+          catButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      themeBtn?.addEventListener('click', () => {
+        isDark = !isDark;
+        previews.forEach((p) => p.classList.toggle('theme-dark', isDark));
+        if (themeLabel) themeLabel.textContent = isDark ? 'Dark' : 'Light';
+      });
+
+      // Lego Page Builder state
+      const selected = [];
+      const dock = document.getElementById('builder-dock');
+      const chipsEl = document.getElementById('builder-chips');
+      const promptEl = document.getElementById('builder-prompt-preview');
+      const routeInput = document.getElementById('builder-route-input');
+      const clearBtn = document.getElementById('builder-clear');
+      const copyBtn = document.getElementById('builder-copy');
+
+      const buildPromptText = () => {
+        const route = (routeInput?.value || '/new-page').trim() || '/new-page';
+        const list = selected
+          .map((item, i) => `${i + 1}. ${item.name} (${item.componentName})`)
+          .join(', ');
+        return `Create a ${route} page using existing Astro components, which includes: ${list}.`;
+      };
+
+      const renderBuilder = () => {
+        if (!dock || !chipsEl || !promptEl) return;
+        dock.classList.toggle('is-hidden', selected.length === 0);
+        chipsEl.innerHTML = '';
+
+        selected.forEach((item, idx) => {
+          const chip = document.createElement('div');
+          chip.className = 'builder-chip';
+          chip.innerHTML = `
+            <strong>${idx + 1}.</strong>
+            <span>${item.name}</span>
+            <button type="button" class="builder-chip-btn" data-act="up" data-idx="${idx}" title="Move left">←</button>
+            <button type="button" class="builder-chip-btn" data-act="down" data-idx="${idx}" title="Move right">→</button>
+            <button type="button" class="builder-chip-btn" data-act="remove" data-idx="${idx}" title="Remove">×</button>
+          `;
+          chipsEl.appendChild(chip);
+        });
+
+        promptEl.textContent = selected.length ? buildPromptText() : '';
+      };
+
+      document.querySelectorAll('.js-add-lego').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slug = btn.getAttribute('data-slug') || '';
+          const name = btn.getAttribute('data-name') || '';
+          const componentName = btn.getAttribute('data-component-name') || '';
+          selected.push({ slug, name, componentName });
+          renderBuilder();
+        });
+      });
+
+      chipsEl?.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+        const act = target.getAttribute('data-act');
+        const idx = Number(target.getAttribute('data-idx'));
+        if (!act || Number.isNaN(idx)) return;
+        if (act === 'remove') {
+          selected.splice(idx, 1);
+        } else if (act === 'up' && idx > 0) {
+          [selected[idx - 1], selected[idx]] = [selected[idx], selected[idx - 1]];
+        } else if (act === 'down' && idx < selected.length - 1) {
+          [selected[idx + 1], selected[idx]] = [selected[idx], selected[idx + 1]];
+        }
+        renderBuilder();
+      });
+
+      routeInput?.addEventListener('input', renderBuilder);
+
+      clearBtn?.addEventListener('click', () => {
+        selected.length = 0;
+        renderBuilder();
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        const text = buildPromptText();
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Page Prompt';
+          }, 1600);
+        } catch {
+          // fallback if clipboard blocked
+          promptEl?.focus();
+        }
+      });
+    })();
+  </script>
+</StudioLayout>

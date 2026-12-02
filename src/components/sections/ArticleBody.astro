@@ -1,0 +1,15 @@
+---
+/**
+ * Long-Form Article / Legal Body
+ * Category: Content & Media
+ * Aliases: article, rich text, legal body, press release body
+ * Default source route: /press-release/intelligence-across-six-products
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_article\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-loose\"><aside aria-label=\"At a glance\" class=\"article_wrap\"><div><p class=\"facts_text\">Media contact</p><dl class=\"facts_details\"><div class=\"facts_stack\"><dt class=\"facts_term\">Press, global</dt><dd class=\"facts_value\">press@helden.example</dd></div><div class=\"facts_stack\"><dt class=\"facts_term\">Telephone</dt><dd class=\"facts_value\">+31 10 555 0140</dd></div><div class=\"facts_stack\"><dt class=\"facts_term\">Kind</dt><dd class=\"facts_value\">Product</dd></div></dl></div></aside><div class=\"article_wrap-responsive\"><div class=\"article_stack\"><div class=\"article_wrap-anchored\"><div data-watch=\"\" data-reveal=\"rise\"><div class=\"article_text-rich w-richtext\"><p>Helden today extended Intelligence to all six of its products. Each agent's proposal carries its reason, its cost and the limit it sits inside, and lands on an audit log with the name of the person who decided.</p><p>Customers can set limits by amount, region and plant, and switch agents off per product at any time.</p></div></div></div><div class=\"article_wrap-anchored\"><div data-watch=\"\" data-reveal=\"rise\"><figure class=\"article_figure\"><blockquote class=\"article_quote\">“<span>Nothing moves without a name. That was the rule in our first product, and it is the rule in all six.</span>”</blockquote><figcaption class=\"article_text-spaced\">Daniel Achterberg, Chief Product Officer</figcaption></figure></div></div><div id=\"about-halden\" class=\"article_wrap-anchored\"><div data-watch=\"\" data-reveal=\"rise\"><h2 class=\"article_heading\">About Helden</h2><p>Helden is the operating system for global supply chains. 2,400 manufacturers and retailers in 74 countries plan, source, move and protect what they make on one platform and one network of 1.4M companies. Founded in Rotterdam in 2008, Helden N.V. employs 9,800 people in 34 offices.</p></div></div></div></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

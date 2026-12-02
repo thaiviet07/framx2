@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroLanes from '../components/sections/HeroLanes.astro';
+import ProofYard from '../components/sections/ProofYard.astro';
+import PlatformBand from '../components/sections/PlatformBand.astro';
+import ProductsShowcase from '../components/sections/ProductsShowcase.astro';
+import IntelligenceSplit from '../components/sections/IntelligenceSplit.astro';
+import StoryDaysTimeline from '../components/sections/StoryDaysTimeline.astro';
+import WorldGrid from '../components/sections/WorldGrid.astro';
+import IndustryTiles from '../components/sections/IndustryTiles.astro';
+import CustomersGrid from '../components/sections/CustomersGrid.astro';
+import TrustCarousel from '../components/sections/TrustCarousel.astro';
+import LatestTiles from '../components/sections/LatestTiles.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/home-dark.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <HeroLanes html={pageData.blocks[0].html} />
+  <ProofYard html={pageData.blocks[1].html} />
+  <PlatformBand html={pageData.blocks[2].html} />
+  <ProductsShowcase html={pageData.blocks[3].html} />
+  <IntelligenceSplit html={pageData.blocks[4].html} />
+  <StoryDaysTimeline html={pageData.blocks[5].html} />
+  <WorldGrid html={pageData.blocks[6].html} />
+  <IndustryTiles html={pageData.blocks[7].html} />
+  <CustomersGrid html={pageData.blocks[8].html} />
+  <TrustCarousel html={pageData.blocks[9].html} />
+  <LatestTiles html={pageData.blocks[10].html} />
+  <ClosingCtaBand html={pageData.blocks[11].html} />
+</BaseLayout>

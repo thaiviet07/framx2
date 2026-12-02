@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PlatformBand from '../components/sections/PlatformBand.astro';
+import MapBeside from '../components/sections/MapBeside.astro';
+import ProductsShowcase from '../components/sections/ProductsShowcase.astro';
+import TextBesideObject from '../components/sections/TextBesideObject.astro';
+import CapabilitiesGrid from '../components/sections/CapabilitiesGrid.astro';
+import PhaseLine from '../components/sections/PhaseLine.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/platform.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHero html={pageData.blocks[0].html} />
+  <PlatformBand html={pageData.blocks[1].html} />
+  <MapBeside html={pageData.blocks[2].html} />
+  <ProductsShowcase html={pageData.blocks[3].html} />
+  <TextBesideObject html={pageData.blocks[4].html} />
+  <CapabilitiesGrid html={pageData.blocks[5].html} />
+  <CapabilitiesGrid html={pageData.blocks[6].html} />
+  <PhaseLine html={pageData.blocks[7].html} />
+  <ClosingCtaBand html={pageData.blocks[8].html} />
+</BaseLayout>

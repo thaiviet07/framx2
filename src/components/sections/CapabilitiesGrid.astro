@@ -1,0 +1,15 @@
+---
+/**
+ * Capabilities Grid
+ * Category: Platform & Products
+ * Aliases: features, capabilities, 3-column features, feature grid
+ * Default source route: /product/visibility
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_capabilities\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-responsive\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading\">Know where everything is, and when it will arrive.</h2></div><ul data-assemble-how=\"rise\" role=\"list\" class=\"shell_list-outlined w-list-unstyled\"><li data-assemble=\"true\" class=\"capabilities_item\"><div class=\"capabilities_stack\"><img src=\"/assets/images/7d01a3d5cb-6af250078b28c934acdbf3cd_6af24f2fde9d69b89f8bf58f_pictogram-globe.svg\" loading=\"lazy\" width=\"32\" height=\"32\" alt=\"\" class=\"pictogram_icon-clipped\"><span class=\"capabilities_label\"><span class=\"capabilities_label-large\">Every mode, one map</span><span class=\"capabilities_label-muted\">Ocean, air, road, rail and parcel, from 9,000 carriers.</span></span></div></li><li data-assemble=\"true\" class=\"capabilities_item\"><div class=\"capabilities_stack\"><img src=\"/assets/images/2e3399e18b-6af250078b28c934acdbf3ba_6af24f3d126255b47ff5ffea_pictogram-visibility.svg\" loading=\"lazy\" width=\"32\" height=\"32\" alt=\"\" class=\"pictogram_icon-clipped\"><span class=\"capabilities_label\"><span class=\"capabilities_label-large\">Arrival, predicted</span><span class=\"capabilities_label-muted\">Times that learn from 380 million shipments a year.</span></span></div></li><li data-assemble=\"true\" class=\"capabilities_item\"><div class=\"capabilities_stack\"><img src=\"/assets/images/995289715c-6af250078b28c934acdbf3be_6af24f38c86f61f30385909e_pictogram-risk.svg\" loading=\"lazy\" width=\"32\" height=\"32\" alt=\"\" class=\"pictogram_icon-clipped\"><span class=\"capabilities_label\"><span class=\"capabilities_label-large\">Exceptions first</span><span class=\"capabilities_label-muted\">A late shipment raised before your customer notices.</span></span></div></li><li data-assemble=\"true\" class=\"capabilities_item\"><div class=\"capabilities_stack\"><img src=\"/assets/images/735ee5db70-6af250078b28c934acdbf3c7_6af24f3d5c7034f9fce22904_pictogram-warehouse.svg\" loading=\"lazy\" width=\"32\" height=\"32\" alt=\"\" class=\"pictogram_icon-clipped\"><span class=\"capabilities_label\"><span class=\"capabilities_label-large\">Stock in motion</span><span class=\"capabilities_label-muted\">Inventory counted where it is — on the water, in the yard.</span></span></div></li></ul></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

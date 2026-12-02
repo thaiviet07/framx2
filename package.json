@@ -1,11 +1,20 @@
 {
   "name": "helden-clone",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.mjs",
-    "start": "node server.mjs",
-    "mirror": "node scripts/mirror.mjs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "astro preview --host 127.0.0.1 --port 4321",
+    "mirror": "node scripts/mirror.mjs",
+    "refactor": "node scripts/extract-astro.mjs"
+  },
+  "dependencies": {
+    "astro": "^6.1.3"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
   }
 }

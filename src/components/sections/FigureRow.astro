@@ -1,0 +1,15 @@
+---
+/**
+ * Key Figures Row
+ * Category: Proof & Metrics
+ * Aliases: figures, stats row, kpi row, metrics strip
+ * Default source route: /company
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_figure-row\"><div class=\"shell_wrap-flush\"><div data-assemble-how=\"rise\"><div class=\"yard_grid-on-border\"><div data-assemble=\"true\" class=\"yard-tile_card-people\"><span class=\"yard-figure_label\"><span class=\"count-figure_label\">9,800</span><span aria-hidden=\"true\"><span data-count-to=\"9,800\">9,800</span></span></span><span class=\"yard-figure_label-column\"><span class=\"yard-figure_label-caption\">people</span></span></div><div data-assemble=\"true\" class=\"yard-tile_card-count\"><span class=\"yard-figure_label\"><span class=\"count-figure_label\">34</span><span aria-hidden=\"true\"><span data-count-to=\"34\">34</span></span></span><span class=\"yard-figure_label-column\"><span class=\"yard-figure_label-small\">offices in 22 countries</span></span></div><div data-assemble=\"true\" class=\"yard-tile_card-count\"><span class=\"yard-figure_label\"><span class=\"count-figure_label\">€2.9B</span><span aria-hidden=\"true\"><span data-count-to=\"€2.9B\">€2.9B</span></span></span><span class=\"yard-figure_label-column\"><span class=\"yard-figure_label-small\">revenue in 2025, 92% subscription</span></span></div><div data-assemble=\"true\" class=\"yard-tile_card-count\"><span class=\"yard-figure_label\"><span class=\"count-figure_label\">2008</span><span aria-hidden=\"true\"><span data-count-to=\"2008\">2008</span></span></span><span class=\"yard-figure_label-column\"><span class=\"yard-figure_label-small\">founded in Rotterdam</span></span></div></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

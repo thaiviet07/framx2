@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeroClipped from '../../components/sections/PageHeroClipped.astro';
+import PhotoBand from '../../components/sections/PhotoBand.astro';
+import CapabilitiesGrid from '../../components/sections/CapabilitiesGrid.astro';
+import LinkTiles from '../../components/sections/LinkTiles.astro';
+import QuoteAtSize from '../../components/sections/QuoteAtSize.astro';
+import DataTable from '../../components/sections/DataTable.astro';
+import ClosingCtaBand from '../../components/sections/ClosingCtaBand.astro';
+import pageData from '../../data/pages/industry__automotive.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHeroClipped html={pageData.blocks[0].html} />
+  <PhotoBand html={pageData.blocks[1].html} />
+  <CapabilitiesGrid html={pageData.blocks[2].html} />
+  <LinkTiles html={pageData.blocks[3].html} />
+  <QuoteAtSize html={pageData.blocks[4].html} />
+  <DataTable html={pageData.blocks[5].html} />
+  <ClosingCtaBand html={pageData.blocks[6].html} />
+</BaseLayout>

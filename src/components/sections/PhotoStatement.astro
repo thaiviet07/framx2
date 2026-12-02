@@ -1,0 +1,15 @@
+---
+/**
+ * Photo Statement
+ * Category: Content & Media
+ * Aliases: photo quote, overlay statement
+ * Default source route: /product/visibility
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_photo-statement\"><div data-settle=\"false\" data-image-reveal=\"bottom\" class=\"photo-statement_layer\"><div data-parallax=\"\" class=\"photo-statement_layer-overlay\"><img src=\"/assets/images/fd5afadc6a-6af38d241c0dde56630b8fdb_story-pharma.avif\" loading=\"lazy\" width=\"1200\" height=\"800\" alt=\"\" class=\"photo-statement_image\"></div></div><span aria-hidden=\"true\" class=\"photo-statement_label\"></span><span aria-hidden=\"true\" class=\"photo-statement_label-gradient\"></span><div class=\"shell_wrap-relative\"><span class=\"place-on-photo_label\">Veranth Pharma</span><div class=\"columns_grid-fourth\"><div class=\"photo-statement_wrap\"><div data-watch=\"\" data-reveal=\"rise\"><blockquote class=\"photo-statement_quote\">“<span>Every vial now has a temperature history before it has a patient.</span>”</blockquote></div><div data-watch=\"\" data-reveal=\"rise\"><p class=\"photo-statement_text\"><span>Dr. Amara Okafor</span> · <span>SVP Global Supply</span>, <span>Veranth Pharma</span></p></div><div data-watch=\"\" data-reveal=\"rise\" class=\"photo-statement_wrap-action\"><div class=\"actions_grid\"><div class=\"button_wrap-on-photo\"><a data-wf--button--variant=\"outline-photo\" href=\"/customer-story/veranth-pharma\" class=\"button w-variant-7aecefa8-78a8-63f1-b76c-de6fa3024bdc w-inline-block\"><div class=\"button_label\">Read the story</div><div aria-hidden=\"true\" class=\"icon-clipped w-embed\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" style=\"transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1)\"><path d=\"M4 12h15 M13 6l6 6-6 6\" vector-effect=\"non-scaling-stroke\"></path></svg></div></a></div></div></div></div><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_card-on-surface\"><span class=\"photo-statement_label-figure\"><span class=\"count-figure_label\">−62%</span><span aria-hidden=\"true\"><span data-count-to=\"\">−62%</span></span></span><span class=\"photo-statement_label-small\">cold-chain excursions across 31 markets</span></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

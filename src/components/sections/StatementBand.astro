@@ -1,0 +1,15 @@
+---
+/**
+ * Large Editorial Statement
+ * Category: Content & Media
+ * Aliases: statement, mission statement, big text
+ * Default source route: /home-monument
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_statement\"><div class=\"shell_wrap-flush\"><div data-end=\"bottom 45%\" data-progress=\"\" data-start=\"top 85%\" class=\"shell_wrap-heading\"><span class=\"shell_label\">Helden plans, sources, moves and protects the goods of 2,400 of the world’s largest companies — from a supplier’s supplier in Plzeň to a shelf in São Paulo.</span><span aria-hidden=\"true\"><span>Helden</span> <span>plans,</span> <span>sources,</span> <span>moves</span> <span>and</span> <span>protects</span> <span>the</span> <span>goods</span> <span>of</span> <span>2,400</span> <span>of</span> <span>the</span> <span>world’s</span> <span>largest</span> <span>companies</span> <span>—</span> <span>from</span> <span>a</span> <span>supplier’s</span> <span>supplier</span> <span>in</span> <span>Plzeň</span> <span>to</span> <span>a</span> <span>shelf</span> <span>in</span> <span>São</span> <span>Paulo.</span> </span></div><div data-assemble-how=\"rise\"><div class=\"yard_grid-outlined\"><div data-assemble=\"true\" class=\"yard-tile_card-stat\"><span class=\"statement_label\"><span class=\"count-figure_label\">2,400</span><span aria-hidden=\"true\"><span data-count-to=\"2,400\">2,400</span></span></span><span class=\"statement_label-muted\">enterprise customers</span></div><div data-assemble=\"true\" class=\"yard-tile_card-stat\"><span class=\"statement_label\"><span class=\"count-figure_label\">74</span><span aria-hidden=\"true\"><span data-count-to=\"74\">74</span></span></span><span class=\"statement_label-muted\">countries</span></div><div data-assemble=\"true\" class=\"yard-tile_card-stat\"><span class=\"statement_label\"><span class=\"count-figure_label\">1.4M</span><span aria-hidden=\"true\"><span data-count-to=\"1.4M\">1.4M</span></span></span><span class=\"statement_label-muted\">companies on the Helden Network</span></div><div data-assemble=\"true\" class=\"yard-tile_card-stat\"><span class=\"statement_label\"><span class=\"count-figure_label\">$4.2T</span><span aria-hidden=\"true\"><span data-count-to=\"$4.2T\">$4.2T</span></span></span><span class=\"statement_label-muted\">of goods planned on Helden each year</span></div></div></div><div class=\"shell_card\"><div data-motion=\"animate-marquee\" class=\"shell_row-hover\"><div class=\"shell_row-fixed-size\"><span class=\"customer-mark_label-nowrap\">Norrvik Automotive</span><span class=\"customer-mark_label-in-row\">Marlow &amp; Reid</span><span class=\"customer-mark_label-caps-light\">Veranth Pharma</span><span class=\"customer-mark_label-caps\">Kaiden Electronics</span><span class=\"customer-mark_label-alt\">Tornvale Industrial</span><span class=\"customer-mark_label-medium-nowrap\">Brightfold Foods</span><span class=\"customer-mark_label-in-row\">Teller &amp; Voss</span><span class=\"customer-mark_label-tight\">Stellwick</span></div></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

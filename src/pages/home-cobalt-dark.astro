@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCobalt from '../components/sections/HeroCobalt.astro';
+import ConnectedProducts from '../components/sections/ConnectedProducts.astro';
+import LinkTiles from '../components/sections/LinkTiles.astro';
+import ProductsShowcase from '../components/sections/ProductsShowcase.astro';
+import ResultsYard from '../components/sections/ResultsYard.astro';
+import NetworkInk from '../components/sections/NetworkInk.astro';
+import PhotoBeside from '../components/sections/PhotoBeside.astro';
+import TrustCarousel from '../components/sections/TrustCarousel.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/home-cobalt-dark.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <HeroCobalt html={pageData.blocks[0].html} />
+  <ConnectedProducts html={pageData.blocks[1].html} />
+  <LinkTiles html={pageData.blocks[2].html} />
+  <ProductsShowcase html={pageData.blocks[3].html} />
+  <ResultsYard html={pageData.blocks[4].html} />
+  <NetworkInk html={pageData.blocks[5].html} />
+  <PhotoBeside html={pageData.blocks[6].html} />
+  <TrustCarousel html={pageData.blocks[7].html} />
+  <ClosingCtaBand html={pageData.blocks[8].html} />
+</BaseLayout>

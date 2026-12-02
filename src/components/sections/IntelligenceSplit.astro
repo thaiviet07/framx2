@@ -1,0 +1,15 @@
+---
+/**
+ * Intelligence Split
+ * Category: Intelligence & Timelines
+ * Aliases: ai split, watches proposes acts, intelligence
+ * Default source route: /
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_intelligence-split\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-loose\"><div class=\"intelligence-split_wrap\"><h2 data-watch=\"\" data-reveal=\"words\">Agents propose. People decide.</h2><div data-watch=\"\" data-reveal=\"rise\"><p class=\"intelligence-split_text\">Agents watch the network around the clock and propose the next action, with its reason and its cost. Nothing moves until a person approves.</p></div><dl data-assemble-how=\"rise\" class=\"intelligence-split_details\"><div data-assemble=\"true\" class=\"intelligence-split_grid\"><dt class=\"intelligence-split_term\">Watches</dt><dd class=\"intelligence-split_value\">Every order, shipment and port, around the clock.</dd></div><div data-assemble=\"true\" class=\"intelligence-split_grid\"><dt class=\"intelligence-split_term\">Proposes</dt><dd class=\"intelligence-split_value\">One action at a time, with its reason and its cost.</dd></div><div data-assemble=\"true\" class=\"intelligence-split_grid\"><dt class=\"intelligence-split_term\">Acts</dt><dd class=\"intelligence-split_value\">Only on approval, or inside limits a person set.</dd></div></dl></div><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-object\"><div class=\"figure-photo_wrap\"><img src=\"/assets/images/c06ee8e92f-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect.avif\" loading=\"lazy\" width=\"1200\" height=\"800\" alt=\"People at their desks in front of computer monitors\" srcset=\"/assets/images/969e0a1617-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect-p-500.avif 500w, /assets/images/02e1f80b58-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect-p-800.avif 800w, /assets/images/76d140548e-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect-p-1080.avif 1080w, /assets/images/1f3174f2c2-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect-p-1600.avif 1600w, /assets/images/034221a0b4-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect-p-2000.avif 2000w, /assets/images/c7d74451f6-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect-p-2600.avif 2600w, /assets/images/c06ee8e92f-6af229702e4155767f6d8d37_8923eaca42dbca98575ec87dd097bdd8_job-protect.avif 3200w\" sizes=\"(max-width: 1279px) 100vw, 1200px\" class=\"figure-photo_image\"></div></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

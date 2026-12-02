@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeroClipped from '../components/sections/PageHeroClipped.astro';
+import PhotoBand from '../components/sections/PhotoBand.astro';
+import FigureRow from '../components/sections/FigureRow.astro';
+import YearsTrack from '../components/sections/YearsTrack.astro';
+import LetterSection from '../components/sections/LetterSection.astro';
+import MapBeside from '../components/sections/MapBeside.astro';
+import PeopleGrid from '../components/sections/PeopleGrid.astro';
+import LinkTiles from '../components/sections/LinkTiles.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/company.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHeroClipped html={pageData.blocks[0].html} />
+  <PhotoBand html={pageData.blocks[1].html} />
+  <FigureRow html={pageData.blocks[2].html} />
+  <YearsTrack html={pageData.blocks[3].html} />
+  <LetterSection html={pageData.blocks[4].html} />
+  <MapBeside html={pageData.blocks[5].html} />
+  <PeopleGrid html={pageData.blocks[6].html} />
+  <LinkTiles html={pageData.blocks[7].html} />
+  <ClosingCtaBand html={pageData.blocks[8].html} />
+</BaseLayout>

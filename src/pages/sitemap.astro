@@ -1,0 +1,138 @@
+---
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { SITE_ROUTES, type SitemapRoute } from '../data/sitemap';
+import { LEGO_COMPONENTS } from '../data/components-registry';
+
+const grouped = new Map<string, SitemapRoute[]>();
+for (const route of SITE_ROUTES) {
+  if (!grouped.has(route.group)) grouped.set(route.group, []);
+  grouped.get(route.group)!.push(route);
+}
+const groups = Array.from(grouped.entries());
+---
+<StudioLayout
+  title="Helden · Lego Sitemap"
+  description="Complete route map and ordered Lego component stacks across all Helden pages."
+>
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a href="/" class="studio-brand">
+          <span class="studio-brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="studio-brand-title">Helden · Sitemap & Lego Stack</span>
+        </a>
+        <span class="studio-badge studio-badge-cobalt">{SITE_ROUTES.length} Pages</span>
+        <span class="studio-badge">{LEGO_COMPONENTS.length} Components</span>
+      </div>
+
+      <div style="flex:1 1 280px;max-width:440px;">
+        <input
+          type="search"
+          id="sitemap-search"
+          placeholder="Filter by route, title, or component name…"
+          style="width:100%;padding:9px 12px;font-family:inherit;font-size:13px;background:#1b1f28;color:#fff;border:1px solid var(--studio-line);"
+        />
+      </div>
+
+      <nav class="studio-nav">
+        <a href="/components" class="studio-btn studio-btn-primary">Component Catalog →</a>
+        <a href="/" class="studio-btn">Live Site</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:1440px;margin:0 auto;padding:32px 24px 80px;">
+    <div style="background:#fff;border:1px solid #d8dce3;padding:24px;margin-bottom:32px;">
+      <h1 style="margin:0 0 8px;font-size:28px;font-weight:500;">Site Architecture & Lego Component Map</h1>
+      <p style="margin:0;font-size:15px;color:#525866;max-width:75ch;">
+        Every page below is built from reusable Astro section components in <code>src/components/sections/</code>.
+        Click any component pill to inspect it live in the <a href="/components" style="color:#1739e6;">Component Library</a>.
+      </p>
+    </div>
+
+    <div style="display:grid;gap:32px;">
+      {groups.map(([groupName, routes]) => (
+        <section class="sitemap-group">
+          <h2 style="margin:0 0 12px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#525866;">
+            {groupName} ({routes.length})
+          </h2>
+          <div style="display:grid;gap:1px;background:#d8dce3;border:1px solid #d8dce3;">
+            {routes.map((route) => {
+              const searchBlob = [
+                route.path,
+                route.title,
+                route.group,
+                ...route.components.map((c) => `${c.name} ${c.componentName}`),
+              ]
+                .join(' ')
+                .toLowerCase();
+              return (
+                <div
+                  class="sitemap-row"
+                  data-search={searchBlob}
+                  style="background:#fff;padding:16px 20px;display:grid;gap:10px;"
+                >
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                      <a
+                        href={route.path}
+                        style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:600;color:#1739e6;text-decoration:none;"
+                      >
+                        {route.path}
+                      </a>
+                      <span style="font-size:14px;font-weight:500;color:#111318;">
+                        {route.title}
+                      </span>
+                    </div>
+                    <span
+                      style={`font-size:11px;font-weight:600;text-transform:uppercase;padding:2px 8px;border:1px solid ${
+                        route.theme === 'dark' ? '#111318' : '#d8dce3'
+                      };background:${route.theme === 'dark' ? '#111318' : '#f5f6f8'};color:${
+                        route.theme === 'dark' ? '#fff' : '#525866'
+                      };`}
+                    >
+                      {route.theme}
+                    </span>
+                  </div>
+
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                    {route.components.map((comp, idx) => (
+                      <a
+                        href={`/components/${comp.slug}`}
+                        style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;font-size:12px;background:#f5f6f8;border:1px solid #d8dce3;color:#111318;text-decoration:none;"
+                      >
+                        <span style="font-size:10px;font-weight:700;color:#666d7a;">{idx + 1}.</span>
+                        <span>{comp.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById('sitemap-search');
+      const rows = Array.from(document.querySelectorAll('.sitemap-row'));
+      const groups = Array.from(document.querySelectorAll('.sitemap-group'));
+      input?.addEventListener('input', () => {
+        const q = (input.value || '').trim().toLowerCase();
+        rows.forEach((row) => {
+          const text = row.getAttribute('data-search') || '';
+          row.style.display = !q || text.includes(q) ? 'grid' : 'none';
+        });
+        groups.forEach((group) => {
+          const visibleRows = group.querySelectorAll('.sitemap-row:not([style*="display: none"])');
+          group.style.display = visibleRows.length > 0 ? 'block' : 'none';
+        });
+      });
+    })();
+  </script>
+</StudioLayout>

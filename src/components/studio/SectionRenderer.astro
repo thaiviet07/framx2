@@ -1,0 +1,20 @@
+---
+interface Props {
+  componentName: string;
+}
+
+const { componentName } = Astro.props;
+
+const modules = import.meta.glob('../sections/*.astro', { eager: true }) as Record<
+  string,
+  { default: any }
+>;
+
+const targetPath = `../sections/${componentName}.astro`;
+const mod = modules[targetPath];
+if (!mod) {
+  throw new Error(`Unknown Lego section component: ${componentName} (${targetPath})`);
+}
+const Component = mod.default;
+---
+<Component />

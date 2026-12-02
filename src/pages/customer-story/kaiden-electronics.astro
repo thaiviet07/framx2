@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeroClipped from '../../components/sections/PageHeroClipped.astro';
+import PhotoBand from '../../components/sections/PhotoBand.astro';
+import FigureRow from '../../components/sections/FigureRow.astro';
+import ArticleBody from '../../components/sections/ArticleBody.astro';
+import LinkTiles from '../../components/sections/LinkTiles.astro';
+import ClosingCtaBand from '../../components/sections/ClosingCtaBand.astro';
+import pageData from '../../data/pages/customer-story__kaiden-electronics.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHeroClipped html={pageData.blocks[0].html} />
+  <PhotoBand html={pageData.blocks[1].html} />
+  <FigureRow html={pageData.blocks[2].html} />
+  <ArticleBody html={pageData.blocks[3].html} />
+  <LinkTiles html={pageData.blocks[4].html} />
+  <ClosingCtaBand html={pageData.blocks[5].html} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+/**
+ * Full-Width Photo Band
+ * Category: Content & Media
+ * Aliases: photo, image band, banner photo
+ * Default source route: /careers
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section aria-label=\"Colleagues reviewing documents together in an office\" class=\"section_photo-band\"><div data-settle=\"false\" data-image-reveal=\"bottom\" class=\"photo-band_wrap\"><div data-parallax=\"\" class=\"photo-band_layer\"><img src=\"/assets/images/3354970c0f-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team.avif\" loading=\"eager\" width=\"3200\" height=\"1800\" alt=\"Colleagues reviewing documents together in an office\" srcset=\"/assets/images/823a6d8712-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team-p-500.avif 500w, /assets/images/0e359c9932-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team-p-800.avif 800w, /assets/images/448704b473-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team-p-1080.avif 1080w, /assets/images/ff698bfeba-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team-p-1600.avif 1600w, /assets/images/8d7cd7ec3d-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team-p-2000.avif 2000w, /assets/images/3db0751c2c-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team-p-2600.avif 2600w, /assets/images/3354970c0f-6af229739a1cd73610d083a8_fbe441a01a174235c01be57244b8bf5d_office-team.avif 3200w\" sizes=\"(max-width: 3200px) 100vw, 3200px\" class=\"photo-band_image\"></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

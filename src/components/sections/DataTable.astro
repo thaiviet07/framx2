@@ -1,0 +1,15 @@
+---
+/**
+ * Structured Data Table
+ * Category: Pricing & Resources
+ * Aliases: table, specs table, comparison table, data grid
+ * Default source route: /industry/automotive
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_data-table\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-responsive\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading\">The rules it meets.</h2><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-responsive\"><p class=\"section-head_text\">What each asks for, and where the evidence comes from.</p></div></div><div data-watch=\"\" data-reveal=\"rise\" class=\"shell_wrap-under-head\"><div><dl class=\"record-tiles_details-two-up\"><div class=\"record-tiles_card\"><dt class=\"record-tiles_term\">Regulations</dt><dd class=\"record-tiles_value\">3</dd></div><div class=\"record-tiles_card\"><dt class=\"record-tiles_term\">Products that hold the evidence</dt><dd class=\"record-tiles_value\">3</dd></div></dl><ul role=\"list\" class=\"record-tiles_list w-list-unstyled\"><li class=\"record-tiles_item\"><div class=\"record-tiles_row\"><span class=\"record-tiles_label\">IATF 16949</span></div><dl class=\"record-tiles_details-grid\"><div class=\"record-tiles_stack\"><dt class=\"record-tiles_term\">What it asks</dt><dd class=\"record-tiles_value-wrap\">Quality management across the supply chain</dd></div><div class=\"record-tiles_stack\"><dt class=\"record-tiles_term\">How Helden helps</dt><dd class=\"record-tiles_value-wrap\">Supplier records and delivery history, kept</dd></div></dl></li><li class=\"record-tiles_item\"><div class=\"record-tiles_row\"><span class=\"record-tiles_label\">CBAM</span></div><dl class=\"record-tiles_details-grid\"><div class=\"record-tiles_stack\"><dt class=\"record-tiles_term\">What it asks</dt><dd class=\"record-tiles_value-wrap\">Embedded emissions reported on imports to the EU</dd></div><div class=\"record-tiles_stack\"><dt class=\"record-tiles_term\">How Helden helps</dt><dd class=\"record-tiles_value-wrap\">Footprint reports from measured shipments</dd></div></dl></li><li class=\"record-tiles_item-on-surface\"><div class=\"record-tiles_row\"><span class=\"record-tiles_label\">Forced-labour rules</span></div><dl class=\"record-tiles_details-grid\"><div class=\"record-tiles_stack\"><dt class=\"record-tiles_term\">What it asks</dt><dd class=\"record-tiles_value-wrap\">Due diligence on every tier of supply</dd></div><div class=\"record-tiles_stack\"><dt class=\"record-tiles_term\">How Helden helps</dt><dd class=\"record-tiles_value-wrap\">Source maps the tiers and the sites</dd></div></dl></li></ul><p class=\"record-tiles_text\">Evidence in the audit log</p></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

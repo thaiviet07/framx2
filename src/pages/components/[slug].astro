@@ -1,0 +1,107 @@
+---
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import SectionRenderer from '../../components/studio/SectionRenderer.astro';
+import { LEGO_COMPONENTS, type LegoComponentMeta } from '../../data/components-registry';
+
+export function getStaticPaths() {
+  return LEGO_COMPONENTS.map((comp) => ({
+    params: { slug: comp.slug },
+    props: { comp },
+  }));
+}
+
+interface Props {
+  comp: LegoComponentMeta;
+}
+
+const { comp } = Astro.props;
+---
+<StudioLayout
+  title={`${comp.name} · Helden Component`}
+  description={comp.description}
+>
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <a href="/components" class="studio-btn">← All Components</a>
+        <span class="studio-badge studio-badge-cobalt">
+          #{String(comp.number).padStart(2, '0')}
+        </span>
+        <strong style="font-size:16px;">{comp.name}</strong>
+        <code style="font-size:12px;padding:3px 8px;background:#1b1f28;border:1px solid #303645;color:#9bb2ff;">
+          &lt;{comp.componentName} /&gt;
+        </code>
+      </div>
+
+      <nav class="studio-nav">
+        <button type="button" id="solo-theme-toggle" class="studio-btn">
+          Theme: <strong id="solo-theme-label">Light</strong>
+        </button>
+        <button type="button" id="solo-copy-import" class="studio-btn studio-btn-primary">
+          Copy Import
+        </button>
+        <a href="/sitemap" class="studio-btn">Sitemap</a>
+      </nav>
+    </div>
+
+    <div style="border-top:1px solid var(--studio-line);background:#161920;">
+      <div style="max-width:1600px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:#a1a7b3;">
+        <span><strong>File:</strong> <code>{comp.filePath}</code></span>
+        <span>·</span>
+        <span><strong>Aliases:</strong> {comp.aliases.join(', ')}</span>
+        <span>·</span>
+        <span>
+          <strong>Used on:</strong>{' '}
+          {comp.usedOn.slice(0, 6).map((route, i) => (
+            <>
+              {i > 0 && ', '}
+              <a href={route} style="color:#9bb2ff;text-decoration:underline;">{route}</a>
+            </>
+          ))}
+          {comp.usedOn.length > 6 && ` (+${comp.usedOn.length - 6} more)`}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="solo-preview" class="lego-preview" style="min-height:60vh;background:#fff;">
+    <SectionRenderer componentName={comp.componentName} />
+  </main>
+
+  <script
+    is:inline
+    define:vars={{
+      importSnippet: `import ${comp.componentName} from '../components/sections/${comp.componentName}.astro';\n\n<${comp.componentName} />`,
+    }}
+  >
+    (() => {
+      const btn = document.getElementById('solo-theme-toggle');
+      const label = document.getElementById('solo-theme-label');
+      const preview = document.getElementById('solo-preview');
+      const copyBtn = document.getElementById('solo-copy-import');
+      let dark = false;
+
+      btn?.addEventListener('click', () => {
+        dark = !dark;
+        preview?.classList.toggle('theme-dark', dark);
+        if (preview) {
+          preview.style.background = dark ? '#111318' : '#ffffff';
+          preview.style.color = dark ? '#ffffff' : '#111318';
+        }
+        if (label) label.textContent = dark ? 'Dark' : 'Light';
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(importSnippet);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy Import';
+          }, 1500);
+        } catch {
+          // noop
+        }
+      });
+    })();
+  </script>
+</StudioLayout>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeroClipped from '../components/sections/PageHeroClipped.astro';
+import PhotoBand from '../components/sections/PhotoBand.astro';
+import CapabilitiesGrid from '../components/sections/CapabilitiesGrid.astro';
+import MapBeside from '../components/sections/MapBeside.astro';
+import ObjectTabs from '../components/sections/ObjectTabs.astro';
+import FilterIndex from '../components/sections/FilterIndex.astro';
+import PhaseLine from '../components/sections/PhaseLine.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/careers.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHeroClipped html={pageData.blocks[0].html} />
+  <PhotoBand html={pageData.blocks[1].html} />
+  <CapabilitiesGrid html={pageData.blocks[2].html} />
+  <CapabilitiesGrid html={pageData.blocks[3].html} />
+  <MapBeside html={pageData.blocks[4].html} />
+  <ObjectTabs html={pageData.blocks[5].html} />
+  <FilterIndex html={pageData.blocks[6].html} />
+  <PhaseLine html={pageData.blocks[7].html} />
+  <ClosingCtaBand html={pageData.blocks[8].html} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+/**
+ * Outcomes & Intelligence
+ * Category: Intelligence & Timelines
+ * Aliases: monument intelligence, ai outcomes
+ * Default source route: /home-monument
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_outcomes-intelligence\"><div class=\"shell_wrap-flush\"><div data-assemble-how=\"rise\"><div class=\"yard_grid-on-border\"><div data-assemble=\"true\" class=\"yard-tile_card-spread\"><span class=\"outcomes-intelligence_label\"><span class=\"count-figure_label\">−31%</span><span aria-hidden=\"true\"><span data-count-to=\"−31%\">−31%</span></span></span><span class=\"outcomes-intelligence_label-muted\">line stoppages from part shortages</span></div><div data-assemble=\"true\" class=\"yard-tile_card-clipped\"><span class=\"outcomes-intelligence_label\"><span class=\"count-figure_label\">$240M</span><span aria-hidden=\"true\"><span data-count-to=\"$240M\">$240M</span></span></span><span class=\"outcomes-intelligence_label-muted\">less inventory held</span></div><div data-assemble=\"true\" class=\"yard-tile_card-clipped\"><span class=\"outcomes-intelligence_label\"><span class=\"count-figure_label\">−17%</span><span aria-hidden=\"true\"><span data-count-to=\"−17%\">−17%</span></span></span><span class=\"outcomes-intelligence_label-muted\">Scope 3 freight emissions</span></div></div></div><div class=\"columns_grid-in-wrap\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading-responsive\">Agents propose. People decide.</h2><div class=\"outcomes-intelligence_wrap\"><div data-watch=\"\" data-reveal=\"rise\"><p class=\"outcomes-intelligence_text\">Agents watch the network around the clock and propose the next action, with its reason and its cost. Nothing moves until a person approves.</p></div><ol data-assemble-how=\"scale\" role=\"list\" class=\"outcomes-intelligence_list w-list-unstyled\"><li data-assemble=\"true\" class=\"outcomes-intelligence_item\"><b class=\"outcomes-intelligence_label-large\">Watches</b><span class=\"outcomes-intelligence_label-muted-inline\">Every order, shipment and port, around the clock.</span></li><li data-assemble=\"true\" class=\"outcomes-intelligence_item\"><b class=\"outcomes-intelligence_label-large\">Proposes</b><span class=\"outcomes-intelligence_label-muted-inline\">One action at a time, with its reason and its cost.</span></li><li data-assemble=\"true\" class=\"outcomes-intelligence_item\"><b class=\"outcomes-intelligence_label-large\">Acts</b><span class=\"outcomes-intelligence_label-muted-inline\">Only on approval, or inside limits a person set.</span></li></ol></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

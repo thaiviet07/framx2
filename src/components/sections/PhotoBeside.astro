@@ -1,0 +1,15 @@
+---
+/**
+ * Photo Beside Content
+ * Category: Content & Media
+ * Aliases: split photo, image text split, two column photo
+ * Default source route: /product/visibility
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_photo-beside-column\"><div class=\"photo-beside_layer-on-plate\"><div data-image-reveal=\"left\" class=\"photo-beside_layer-overlay\"><img src=\"/assets/images/972438d0b3-6af38de0dd1e374782427c99_port-aerial.avif\" loading=\"lazy\" width=\"3200\" height=\"2133\" alt=\"A container ship under the cranes at a terminal, from the air\" class=\"photo-beside_image\"></div></div><div class=\"shell_wrap-flush\"><div class=\"columns_grid-alt\"><div class=\"photo-beside_wrap-responsive\"><h2 data-watch=\"\" data-reveal=\"words\">Every port call, counted where it happens.</h2><div data-watch=\"\" data-reveal=\"rise\"><p class=\"photo-beside_text\">Arrival times from carriers, terminals and the ships' own positions, reconciled into one time per shipment.</p></div><dl data-assemble-how=\"rise\" class=\"photo-beside_details\"><div data-assemble=\"true\" class=\"photo-beside_grid\"><dt class=\"photo-beside_term\">Ocean</dt><dd class=\"photo-beside_value\">Vessel positions and terminal events from 1,100 ports.</dd></div><div data-assemble=\"true\" class=\"photo-beside_grid\"><dt class=\"photo-beside_term\">Road</dt><dd class=\"photo-beside_value\">Truck positions from carriers and telematics, every fifteen minutes.</dd></div><div data-assemble=\"true\" class=\"photo-beside_grid\"><dt class=\"photo-beside_term\">Air and parcel</dt><dd class=\"photo-beside_value\">Airline and courier milestones, from booking to signature.</dd></div></dl></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

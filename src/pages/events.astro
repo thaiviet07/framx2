@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeroClipped from '../components/sections/PageHeroClipped.astro';
+import PhotoBand from '../components/sections/PhotoBand.astro';
+import DataTable from '../components/sections/DataTable.astro';
+import PeopleGrid from '../components/sections/PeopleGrid.astro';
+import ContactSalesForm from '../components/sections/ContactSalesForm.astro';
+import DateColumns from '../components/sections/DateColumns.astro';
+import LinkTiles from '../components/sections/LinkTiles.astro';
+import pageData from '../data/pages/events.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHeroClipped html={pageData.blocks[0].html} />
+  <PhotoBand html={pageData.blocks[1].html} />
+  <DataTable html={pageData.blocks[2].html} />
+  <PeopleGrid html={pageData.blocks[3].html} />
+  <ContactSalesForm html={pageData.blocks[4].html} />
+  <DateColumns html={pageData.blocks[5].html} />
+  <LinkTiles html={pageData.blocks[6].html} />
+</BaseLayout>

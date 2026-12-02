@@ -1,0 +1,183 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Helden Lego Component Library & Sitemap',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="/assets/css/ef4fc85507-halden-saas-template.webflow.shared.43d7666bc.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/fonts-archivo.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/images/d9d98a7fe8-6af228442fa24be268dee4a9_halden-icon-light.png" rel="icon" type="image/png" sizes="32x32" />
+    <style is:global>
+      :root {
+        --studio-ink: #111318;
+        --studio-ink-2: #1a1d24;
+        --studio-line: #282c37;
+        --studio-cobalt: #1739e6;
+        --studio-cobalt-hover: #122ec0;
+        --studio-text: #ffffff;
+        --studio-muted: #a1a7b3;
+        --studio-surface: #f5f6f8;
+        --studio-border: #d8dce3;
+      }
+
+      body.studio-body {
+        margin: 0;
+        font-family: 'Archivo', sans-serif;
+        background: var(--studio-surface);
+        color: #111318;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Ensure all Webflow/GSAP animated elements inside previews are immediately visible */
+      .lego-preview [data-reveal],
+      .lego-preview [data-watch],
+      .lego-preview [data-image-reveal],
+      .lego-preview [data-assemble],
+      .lego-preview [data-assemble] > * {
+        visibility: visible !important;
+        opacity: 1 !important;
+        clip-path: none !important;
+      }
+
+      .studio-header {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background: var(--studio-ink);
+        color: var(--studio-text);
+        border-bottom: 1px solid var(--studio-line);
+      }
+
+      .studio-header-inner {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 14px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+      }
+
+      .studio-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #fff;
+      }
+
+      .studio-brand-mark {
+        width: 18px;
+        height: 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+      }
+
+      .studio-brand-mark span {
+        background: #fff;
+        display: block;
+      }
+
+      .studio-brand-mark span:last-child {
+        background: var(--studio-cobalt);
+      }
+
+      .studio-brand-title {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .studio-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: var(--studio-ink-2);
+        border: 1px solid var(--studio-line);
+        color: var(--studio-muted);
+      }
+
+      .studio-badge-cobalt {
+        background: var(--studio-cobalt);
+        border-color: var(--studio-cobalt);
+        color: #fff;
+      }
+
+      .studio-nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .studio-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.2;
+        border: 1px solid var(--studio-line);
+        background: var(--studio-ink-2);
+        color: #fff;
+        text-decoration: none;
+        cursor: pointer;
+        border-radius: 0;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .studio-btn:hover {
+        background: #242934;
+        border-color: #3a4050;
+      }
+
+      .studio-btn-primary {
+        background: var(--studio-cobalt);
+        border-color: var(--studio-cobalt);
+        color: #fff;
+      }
+
+      .studio-btn-primary:hover {
+        background: var(--studio-cobalt-hover);
+        border-color: var(--studio-cobalt-hover);
+      }
+
+      .studio-btn-light {
+        background: #fff;
+        color: #111318;
+        border-color: var(--studio-border);
+      }
+
+      .studio-btn-light:hover {
+        background: #f0f2f6;
+      }
+    </style>
+  </head>
+  <body class="studio-body">
+    <slot />
+    <script src="/assets/js/91c238d73e-jquery-3.5.1.min.dc5e7f18c8.js" is:inline></script>
+    <script src="/assets/js/d167d1f87e-webflow.schunk.330cbd032ad07d33.js" is:inline></script>
+    <script src="/assets/js/bba318a31a-webflow.0ed08af4.d5ad25a3092e6620.js" is:inline></script>
+    <script src="/assets/js/local-forms.js" defer></script>
+  </body>
+</html>

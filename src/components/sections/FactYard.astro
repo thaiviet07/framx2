@@ -1,0 +1,15 @@
+---
+/**
+ * Fact Yard
+ * Category: Proof & Metrics
+ * Aliases: company facts, fact grid
+ * Default source route: /investors
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_fact-yard\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-responsive\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading\">Share information.</h2><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-responsive\"><p class=\"section-head_text\">Helden N.V., listed in Amsterdam since 2021.</p></div></div><dl data-assemble-how=\"rise\" class=\"shell_details-on-border\"><div data-assemble=\"true\" class=\"fact-yard_card\"><dt class=\"fact-yard_term\"><span class=\"fact-yard_label\">Shares outstanding</span></dt><dd class=\"fact-yard_value\">184.2M</dd></div><div data-assemble=\"true\" class=\"fact-yard_card\"><dt class=\"fact-yard_term\"><span class=\"fact-yard_label\">Free float</span></dt><dd class=\"fact-yard_value\">96%</dd></div><div data-assemble=\"true\" class=\"fact-yard_card-on-surface\"><dt class=\"fact-yard_term\"><span class=\"fact-yard_label\">Listing</span></dt><dd class=\"fact-yard_value-headline\">Euronext Amsterdam</dd></div><div data-assemble=\"true\" class=\"fact-yard_card-on-surface\"><dt class=\"fact-yard_term\"><span class=\"fact-yard_label\">Ticker</span></dt><dd class=\"fact-yard_value-big\">HLDN</dd></div><div data-assemble=\"true\" class=\"fact-yard_card-column\"><dt class=\"fact-yard_term\"><span class=\"fact-yard_label\">ISIN</span></dt><dd class=\"fact-yard_value-big\">NL0019HLDN01</dd></div></dl></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

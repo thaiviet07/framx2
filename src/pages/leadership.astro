@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PeopleGrid from '../components/sections/PeopleGrid.astro';
+import ClosingCtaBand from '../components/sections/ClosingCtaBand.astro';
+import pageData from '../data/pages/leadership.json';
+---
+<BaseLayout
+  title={pageData.meta.title}
+  description={pageData.meta.description}
+  ogImage={pageData.meta.ogImage}
+  wfPageId={pageData.meta.wfPageId}
+  theme={pageData.meta.theme as 'light' | 'dark'}
+  extraBodyHtml={pageData.meta.extraBodyHtml}
+>
+  <PageHero html={pageData.blocks[0].html} />
+  <PeopleGrid html={pageData.blocks[1].html} />
+  <PeopleGrid html={pageData.blocks[2].html} />
+  <ClosingCtaBand html={pageData.blocks[3].html} />
+</BaseLayout>

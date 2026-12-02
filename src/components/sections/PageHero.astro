@@ -1,0 +1,15 @@
+---
+/**
+ * Page Hero
+ * Category: Heroes
+ * Aliases: subpage hero, editorial hero, header band
+ * Default source route: /platform
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_page-hero\"><div class=\"shell_wrap-relative\"><div class=\"columns_grid-band\"><div class=\"page-hero_wrap\"><h1 data-reveal=\"words\" class=\"page-hero_title\">One platform under everything you make.</h1><div data-watch=\"\" data-reveal=\"rise\"><p class=\"page-hero_text\">Six products on one record of every order, shipment and supplier — one network, one data model, one place to decide.</p></div><div data-watch=\"\" data-reveal=\"rise\" class=\"page-hero_wrap-actions\"><div class=\"actions_grid\"><div class=\"button_wrap-accent\"><a data-wf--button--variant=\"inverse\" href=\"/contact\" class=\"button w-variant-45373a5b-501a-36b6-e99f-14ebefcf481f w-inline-block\"><div class=\"button_label\">Contact sales</div><div aria-hidden=\"true\" class=\"icon-clipped w-embed\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" style=\"transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1)\"><path d=\"M4 12h15 M13 6l6 6-6 6\" vector-effect=\"non-scaling-stroke\"></path></svg></div></a></div><div class=\"button_wrap-on-accent\"><a data-wf--button--variant=\"outline-inverse\" href=\"/editions\" class=\"button w-variant-5cef8f64-37d5-53fe-ddd2-cd658513d82e w-inline-block\"><div class=\"button_label\">See the editions</div><div aria-hidden=\"true\" class=\"icon-clipped w-embed\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" style=\"transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1)\"><path d=\"M4 12h15 M13 6l6 6-6 6\" vector-effect=\"non-scaling-stroke\"></path></svg></div></a></div></div></div></div><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-rule-top\"><span class=\"page-hero_label\"><span class=\"count-figure_label\">$4.2T</span><span aria-hidden=\"true\"><span data-count-to=\"$4.2T\">$4.2T</span></span></span><span class=\"page-hero_label-note\">of goods planned on Helden each year</span></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

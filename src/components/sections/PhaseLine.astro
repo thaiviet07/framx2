@@ -1,0 +1,15 @@
+---
+/**
+ * Phase / Step Timeline
+ * Category: Intelligence & Timelines
+ * Aliases: steps, timeline steps, rollout phases, process
+ * Default source route: /product/visibility
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_phase-line\"><div class=\"shell_wrap-flush\"><div class=\"columns_grid-responsive\"><h2 data-watch=\"\" data-reveal=\"words\" class=\"columns_heading\">A container warms at 02:14. Every vial arrives in range.</h2><div data-watch=\"\" data-reveal=\"rise\" class=\"columns_wrap-responsive\"><p class=\"section-head_text\">Veranth Pharma, a reefer of biologics bound for Lyon.</p></div></div><div data-end=\"bottom 60%\" data-progress=\"\" data-start=\"top 80%\" class=\"shell_wrap-spaced\"><div aria-hidden=\"true\" class=\"phase-line_layer\"></div><div aria-hidden=\"true\" class=\"phase-line_layer-on-accent\"></div><ol role=\"list\" class=\"phase-line_list w-list-unstyled\"><li class=\"phase-line_item\"><span aria-hidden=\"true\" class=\"phase-line_label-on-surface\"><span class=\"phase-line_label-on-accent\"></span></span><span class=\"phase-line_label-big\">Signal</span><span class=\"phase-line_label-small\">02:14</span><span class=\"phase-line_label-muted\">The reefer's temperature climbs two degrees.</span></li><li class=\"phase-line_item\"><span aria-hidden=\"true\" class=\"phase-line_label-on-surface\"><span class=\"phase-line_label-on-accent\"></span></span><span class=\"phase-line_label-big\">Impact</span><span class=\"phase-line_label-small\">02:15</span><span class=\"phase-line_label-muted\">4,800 vials, due in Lyon on Friday.</span></li><li class=\"phase-line_item\"><span aria-hidden=\"true\" class=\"phase-line_label-on-surface\"><span class=\"phase-line_label-on-accent\"></span></span><span class=\"phase-line_label-big\">Action</span><span class=\"phase-line_label-small\">02:40</span><span class=\"phase-line_label-muted\">Rerouted to a qualified cold store six kilometres away.</span></li><li class=\"phase-line_item\"><span aria-hidden=\"true\" class=\"phase-line_label-on-surface\"><span class=\"phase-line_label-on-accent\"></span></span><span class=\"phase-line_label-big\">Outcome</span><span class=\"phase-line_label-small\">Friday</span><span class=\"phase-line_label-muted\">Every vial in range on arrival.</span></li></ol></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />

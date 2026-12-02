@@ -1,0 +1,15 @@
+---
+/**
+ * Page Hero — Clipped Photo & Metric
+ * Category: Heroes
+ * Aliases: product hero, clipped hero, hero with metric
+ * Default source route: /careers
+ */
+interface Props {
+  html?: string;
+}
+
+const defaultHtml = "<section class=\"section_page-hero-clipped\"><div class=\"shell_wrap-relative\"><div class=\"columns_grid-band\"><div class=\"page-hero_wrap-wide\"><h1 data-reveal=\"words\">Work on the world's <span class=\"page-hero_label-link\">supply chains.</span></h1><div data-watch=\"\" data-reveal=\"rise\"><p class=\"page-hero_text-large\">9,800 people in 34 offices across 22 countries — engineers, designers, planners, sellers and the people who keep the platform running.</p></div><div data-watch=\"\" data-reveal=\"rise\" class=\"page-hero_wrap-actions\"><div class=\"actions_grid\"><div class=\"button_wrap-strong\"><a data-wf--button--variant=\"base\" href=\"#roles\" class=\"button w-inline-block\"><div class=\"button_label\">See open roles</div><div aria-hidden=\"true\" class=\"icon-clipped w-embed\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\" style=\"transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate; transition-duration: 120ms; transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1)\"><path d=\"M4 12h15 M13 6l6 6-6 6\" vector-effect=\"non-scaling-stroke\"></path></svg></div></a></div></div></div></div></div></div></section>";
+const { html = defaultHtml } = Astro.props;
+---
+<Fragment set:html={html} />
