@@ -28,7 +28,7 @@ const { comp } = Astro.props;
           #{String(comp.number).padStart(2, '0')}
         </span>
         <strong style="font-size:16px;">{comp.name}</strong>
-        <code style="font-size:12px;padding:3px 8px;background:#1b1f28;border:1px solid #303645;color:#9bb2ff;">
+        <code style="font-size:12px;padding:3px 8px;background:#1b1f28;border:1px solid #303645;color:#ffbb8e;">
           &lt;{comp.componentName} /&gt;
         </code>
       </div>
@@ -55,7 +55,7 @@ const { comp } = Astro.props;
           {comp.usedOn.slice(0, 6).map((route, i) => (
             <>
               {i > 0 && ', '}
-              <a href={route} style="color:#9bb2ff;text-decoration:underline;">{route}</a>
+              <a href={route} style="color:#ffbb8e;text-decoration:underline;">{route}</a>
             </>
           ))}
           {comp.usedOn.length > 6 && ` (+${comp.usedOn.length - 6} more)`}
