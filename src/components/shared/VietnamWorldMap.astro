@@ -1,0 +1,598 @@
+---
+import { WORLD_MAP_LAND_PATHS } from '../../data/world-map-land';
+
+interface Props {
+  showCoords?: boolean;
+  showHud?: boolean;
+}
+
+const { showCoords = false, showHud = true } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 9);
+const clipId = `vn-flood-${uid}`;
+const gradId = `vn-aura-${uid}`;
+
+const hubs = [
+  {
+    id: 'vietnam',
+    label: 'Vietnam',
+    coords: '16°03′N 108°12′E',
+    left: '79.69%',
+    top: '40.22%',
+    labelSide: 'left',
+    origin: true,
+  },
+  {
+    id: 'usa',
+    label: 'USA',
+    coords: '32°04′N 81°05′W',
+    left: '28.65%',
+    top: '27.17%',
+    labelSide: 'right',
+    origin: false,
+  },
+  {
+    id: 'china',
+    label: 'China',
+    coords: '31°14′N 121°28′E',
+    left: '80.73%',
+    top: '27.17%',
+    labelSide: 'right',
+    origin: false,
+  },
+  {
+    id: 'sydney',
+    label: 'Sydney',
+    coords: '33°52′S 151°12′E',
+    left: '88.02%',
+    top: '77.17%',
+    labelSide: 'left',
+    origin: false,
+  },
+  {
+    id: 'europe',
+    label: 'Europe',
+    coords: '51°55′N 4°28′E',
+    left: '50.52%',
+    top: '14.13%',
+    labelSide: 'right',
+    origin: false,
+  },
+  {
+    id: 'dubai',
+    label: 'Dubai',
+    coords: '25°12′N 55°16′E',
+    left: '65.10%',
+    top: '31.52%',
+    labelSide: 'left',
+    origin: false,
+  },
+  {
+    id: 'brazil',
+    label: 'Brazil',
+    coords: '23°57′S 46°19′W',
+    left: '38.02%',
+    top: '68.48%',
+    labelSide: 'right',
+    origin: false,
+  },
+];
+
+const lanes = [
+  { id: 'usa', d: 'M 76.5 18.5 Q 52 1.2 27.5 12.5' },
+  { id: 'china', d: 'M 76.5 18.5 Q 80.2 15.2 77.5 12.5' },
+  { id: 'sydney', d: 'M 76.5 18.5 Q 84.8 25.5 84.5 35.5' },
+  { id: 'europe', d: 'M 76.5 18.5 Q 63.5 6.2 48.5 6.5' },
+  { id: 'dubai', d: 'M 76.5 18.5 Q 69.5 14.2 62.5 14.5' },
+  { id: 'brazil', d: 'M 76.5 18.5 Q 56.5 34.5 36.5 31.5' },
+];
+
+const gridX = [24, 40, 56, 72, 88];
+const gridY = [11.5, 23, 34.5];
+---
+<div class="world-map_wrap vn-map-root">
+  <div
+    aria-label="A world map animating supply chain hubs and orange expansion from Vietnam"
+    role="img"
+    class="world-map_icon w-embed"
+  >
+    <svg viewBox="0 0 96 46" role="img" aria-label="World map with Vietnam-origin orange expansion">
+      <defs>
+        <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+          <circle class="vn-flood-circle" cx="76.5" cy="18.5" r="0" />
+        </clipPath>
+        <radialGradient id={gradId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--_colour---accent)" stop-opacity="0.32" />
+          <stop offset="55%" stop-color="var(--_colour---accent)" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="var(--_colour---accent)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Subtle latitude/longitude architectural grid -->
+      <g class="vn-latlon-grid" stroke="var(--_colour---border)" stroke-width="0.12" opacity="0.35">
+        {gridX.map((x) => <line x1={x} y1="1" x2={x} y2="44" />)}
+        {gridY.map((y) => <line x1="15" y1={y} x2="95" y2={y} />)}
+      </g>
+
+      <!-- Base neutral dotted landmass -->
+      <g style="fill: var(--_colour---border)">
+        {WORLD_MAP_LAND_PATHS.map((d) => <path d={d} />)}
+      </g>
+
+      <!-- Ambient radial aura around Vietnam during origin/flood -->
+      <circle class="vn-origin-aura" cx="76.5" cy="18.5" r="22" fill={`url(#${gradId})`} />
+
+      <!-- Orange radial flood layer expanding from Vietnam (76.5, 18.5) -->
+      <g class="vn-flood-group" style="fill: var(--_colour---accent)" clip-path={`url(#${clipId})`}>
+        {WORLD_MAP_LAND_PATHS.map((d) => <path d={d} />)}
+      </g>
+
+      <!-- Dual concentric wavefront shockwaves -->
+      <circle
+        class="vn-wave-ring-1"
+        cx="76.5"
+        cy="18.5"
+        r="0"
+        fill="none"
+        stroke="var(--_colour---accent)"
+        stroke-width="0.55"
+      />
+      <circle
+        class="vn-wave-ring-2"
+        cx="76.5"
+        cy="18.5"
+        r="0"
+        fill="none"
+        stroke="var(--_colour---accent)"
+        stroke-width="0.25"
+      />
+
+      <!-- Soft translucent orange routes + glowing traveling light packets -->
+      <g class="vn-lanes-group">
+        {lanes.map((lane) => (
+          <>
+            <path
+              class={`vn-lane-path vn-lane-${lane.id}`}
+              d={lane.d}
+              pathLength="100"
+              fill="none"
+              stroke="var(--_colour---accent)"
+              stroke-width="0.42"
+              stroke-linecap="round"
+            />
+            <path
+              class={`vn-packet-path vn-packet-${lane.id}`}
+              d={lane.d}
+              pathLength="100"
+              fill="none"
+              stroke="var(--_colour---accent)"
+              stroke-width="0.72"
+              stroke-linecap="round"
+            />
+          </>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  {hubs.map((hub) => (
+    <span
+      class={`vn-hub vn-hub-${hub.id} ${hub.origin ? 'is-origin' : ''}`}
+      style={`left:${hub.left};top:${hub.top};`}
+    >
+      <span aria-hidden="true" class="vn-hub-ring"></span>
+      {hub.origin && <span aria-hidden="true" class="vn-hub-ring vn-hub-ring-echo"></span>}
+      {hub.origin && <span aria-hidden="true" class="vn-origin-reticle"></span>}
+      <span aria-hidden="true" class="vn-hub-dot"></span>
+      <span class={`vn-hub-label vn-label-${hub.labelSide}`}>
+        <span>{hub.label}</span>
+        {showCoords && <span class="vn-hub-coords">{hub.coords}</span>}
+      </span>
+    </span>
+  ))}
+
+  {showHud && (
+    <div class="vn-hud" aria-hidden="true">
+      <span class="vn-hud-dot"></span>
+      <span class="vn-hud-text">ORIGIN · VIETNAM · 16°03′N 108°12′E</span>
+    </div>
+  )}
+</div>
+
+<style>
+  .vn-map-root {
+    --vn-dur: 12s;
+    position: relative;
+  }
+
+  .vn-hub {
+    position: absolute;
+    display: block;
+    translate: -50% -50%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .vn-hub-dot {
+    position: relative;
+    display: block;
+    width: var(--_shape---size--12, 12px);
+    height: var(--_shape---size--12, 12px);
+    background-color: var(--_colour---accent);
+    box-shadow: 0 0 0 2px var(--_colour---page);
+  }
+
+  .vn-hub.is-origin .vn-hub-dot {
+    width: var(--_shape---size--16, 16px);
+    height: var(--_shape---size--16, 16px);
+    box-shadow:
+      0 0 0 2px var(--_colour---page),
+      0 0 14px color-mix(in oklab, var(--_colour---accent) 55%, transparent);
+  }
+
+  .vn-origin-reticle {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid var(--_colour---accent);
+    opacity: 0.55;
+  }
+
+  .vn-hub-ring {
+    position: absolute;
+    inset: -5px;
+    border: 1.5px solid var(--_colour---accent);
+    opacity: 0;
+  }
+
+  .vn-hub-label {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    padding: 3px 7px;
+    background-color: var(--_colour---page);
+    border: 1px solid var(--_colour---border);
+    color: var(--_colour---text);
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .vn-hub-coords {
+    display: block;
+    margin-top: 1px;
+    font-size: 10px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--_colour---text-faint);
+  }
+
+  .vn-hub.is-origin .vn-hub-label {
+    color: var(--_colour---accent);
+    border-color: var(--_colour---accent);
+  }
+
+  .vn-label-right {
+    left: calc(100% + 8px);
+  }
+
+  .vn-label-left {
+    right: calc(100% + 8px);
+    text-align: right;
+  }
+
+  .vn-hud {
+    position: absolute;
+    left: 56%;
+    bottom: 8px;
+    translate: -50% 0;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 9px;
+    background-color: color-mix(in oklab, var(--_colour---page) 92%, transparent);
+    border: 1px solid var(--_colour---border);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .vn-hud-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--_colour---accent);
+    animation: vn-hud-pulse 2s ease-in-out infinite;
+  }
+
+  .vn-hud-text {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--_colour---text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .vn-hub-label {
+      display: none;
+    }
+    .vn-hub.is-origin .vn-hub-label {
+      display: block;
+    }
+    .vn-hud {
+      display: none;
+    }
+  }
+
+  /* ── 1. Origin & sequential destination hubs ── */
+  .vn-hub-vietnam {
+    animation: vn-hub-vietnam var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+  .vn-hub-vietnam .vn-hub-ring {
+    animation: vn-origin-ring var(--vn-dur) ease-out infinite;
+  }
+  .vn-hub-vietnam .vn-hub-ring-echo {
+    animation: vn-origin-ring-echo var(--vn-dur) ease-out infinite;
+  }
+
+  .vn-hub-usa { animation: vn-hub-usa var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+  .vn-hub-china { animation: vn-hub-china var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+  .vn-hub-sydney { animation: vn-hub-sydney var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+  .vn-hub-europe { animation: vn-hub-europe var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+  .vn-hub-dubai { animation: vn-hub-dubai var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+  .vn-hub-brazil { animation: vn-hub-brazil var(--vn-dur) cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+
+  .vn-hub-usa .vn-hub-ring { animation: vn-dest-ring-usa var(--vn-dur) ease-out infinite; }
+  .vn-hub-china .vn-hub-ring { animation: vn-dest-ring-china var(--vn-dur) ease-out infinite; }
+  .vn-hub-sydney .vn-hub-ring { animation: vn-dest-ring-sydney var(--vn-dur) ease-out infinite; }
+  .vn-hub-europe .vn-hub-ring { animation: vn-dest-ring-europe var(--vn-dur) ease-out infinite; }
+  .vn-hub-dubai .vn-hub-ring { animation: vn-dest-ring-dubai var(--vn-dur) ease-out infinite; }
+  .vn-hub-brazil .vn-hub-ring { animation: vn-dest-ring-brazil var(--vn-dur) ease-out infinite; }
+
+  /* ── 2. Soft translucent orange routes + traveling glowing packets ── */
+  .vn-lane-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    stroke-opacity: 0;
+  }
+
+  .vn-packet-path {
+    stroke-dasharray: 14 100;
+    stroke-dashoffset: 14;
+    stroke-opacity: 0;
+    filter: drop-shadow(0 0 1.4px var(--_colour---accent));
+  }
+
+  .vn-lane-usa { animation: vn-lane-usa var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-lane-china { animation: vn-lane-china var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-lane-sydney { animation: vn-lane-sydney var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-lane-europe { animation: vn-lane-europe var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-lane-dubai { animation: vn-lane-dubai var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-lane-brazil { animation: vn-lane-brazil var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+  .vn-packet-usa { animation: vn-packet-usa var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-packet-china { animation: vn-packet-china var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-packet-sydney { animation: vn-packet-sydney var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-packet-europe { animation: vn-packet-europe var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-packet-dubai { animation: vn-packet-dubai var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .vn-packet-brazil { animation: vn-packet-brazil var(--vn-dur) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+  /* ── 3. Radial orange flood + aura + dual shockwave rings ── */
+  .vn-flood-circle {
+    r: 0px;
+    animation: vn-flood-r var(--vn-dur) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+
+  .vn-flood-group {
+    opacity: 1;
+    animation: vn-flood-opacity var(--vn-dur) ease-in-out infinite;
+  }
+
+  .vn-origin-aura {
+    opacity: 0;
+    animation: vn-aura-pulse var(--vn-dur) ease-out infinite;
+  }
+
+  .vn-wave-ring-1 {
+    r: 0px;
+    stroke-opacity: 0;
+    animation: vn-wave-r-1 var(--vn-dur) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+
+  .vn-wave-ring-2 {
+    r: 0px;
+    stroke-opacity: 0;
+    animation: vn-wave-r-2 var(--vn-dur) cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+
+  @keyframes vn-hud-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  @keyframes vn-hub-vietnam {
+    0% { opacity: 0; transform: scale(0.3); }
+    4%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes vn-hub-usa {
+    0%, 10% { opacity: 0; transform: scale(0.3); }
+    14%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes vn-hub-china {
+    0%, 14% { opacity: 0; transform: scale(0.3); }
+    18%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes vn-hub-sydney {
+    0%, 18% { opacity: 0; transform: scale(0.3); }
+    22%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes vn-hub-europe {
+    0%, 22% { opacity: 0; transform: scale(0.3); }
+    26%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes vn-hub-dubai {
+    0%, 26% { opacity: 0; transform: scale(0.3); }
+    30%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes vn-hub-brazil {
+    0%, 29% { opacity: 0; transform: scale(0.3); }
+    33%, 92% { opacity: 1; transform: scale(1); }
+    98%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+
+  @keyframes vn-origin-ring {
+    0% { opacity: 0; transform: scale(0.7); }
+    4% { opacity: 0.9; transform: scale(1); }
+    15% { opacity: 0; transform: scale(2.8); }
+    53% { opacity: 0; transform: scale(0.9); }
+    57% { opacity: 0.95; transform: scale(1.2); }
+    69%, 100% { opacity: 0; transform: scale(3.2); }
+  }
+  @keyframes vn-origin-ring-echo {
+    0%, 3% { opacity: 0; transform: scale(0.7); }
+    8% { opacity: 0.55; transform: scale(1.1); }
+    20% { opacity: 0; transform: scale(3.4); }
+    56% { opacity: 0; transform: scale(0.9); }
+    60% { opacity: 0.6; transform: scale(1.3); }
+    74%, 100% { opacity: 0; transform: scale(3.8); }
+  }
+
+  @keyframes vn-dest-ring-usa { 0%, 11% { opacity: 0; transform: scale(0.7); } 14% { opacity: 0.85; transform: scale(1); } 23%, 100% { opacity: 0; transform: scale(2.5); } }
+  @keyframes vn-dest-ring-china { 0%, 15% { opacity: 0; transform: scale(0.7); } 18% { opacity: 0.85; transform: scale(1); } 27%, 100% { opacity: 0; transform: scale(2.5); } }
+  @keyframes vn-dest-ring-sydney { 0%, 19% { opacity: 0; transform: scale(0.7); } 22% { opacity: 0.85; transform: scale(1); } 31%, 100% { opacity: 0; transform: scale(2.5); } }
+  @keyframes vn-dest-ring-europe { 0%, 23% { opacity: 0; transform: scale(0.7); } 26% { opacity: 0.85; transform: scale(1); } 35%, 100% { opacity: 0; transform: scale(2.5); } }
+  @keyframes vn-dest-ring-dubai { 0%, 27% { opacity: 0; transform: scale(0.7); } 30% { opacity: 0.85; transform: scale(1); } 39%, 100% { opacity: 0; transform: scale(2.5); } }
+  @keyframes vn-dest-ring-brazil { 0%, 30% { opacity: 0; transform: scale(0.7); } 33% { opacity: 0.85; transform: scale(1); } 42%, 100% { opacity: 0; transform: scale(2.5); } }
+
+  @keyframes vn-lane-usa {
+    0%, 32% { stroke-dashoffset: 100; stroke-opacity: 0; }
+    34% { stroke-opacity: 0.42; }
+    48%, 89% { stroke-dashoffset: 0; stroke-opacity: 0.34; }
+    97%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+  }
+  @keyframes vn-lane-china {
+    0%, 33% { stroke-dashoffset: 100; stroke-opacity: 0; }
+    35% { stroke-opacity: 0.44; }
+    44%, 89% { stroke-dashoffset: 0; stroke-opacity: 0.36; }
+    97%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+  }
+  @keyframes vn-lane-sydney {
+    0%, 35% { stroke-dashoffset: 100; stroke-opacity: 0; }
+    37% { stroke-opacity: 0.44; }
+    49%, 89% { stroke-dashoffset: 0; stroke-opacity: 0.36; }
+    97%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+  }
+  @keyframes vn-lane-europe {
+    0%, 37% { stroke-dashoffset: 100; stroke-opacity: 0; }
+    39% { stroke-opacity: 0.44; }
+    51%, 89% { stroke-dashoffset: 0; stroke-opacity: 0.36; }
+    97%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+  }
+  @keyframes vn-lane-dubai {
+    0%, 38% { stroke-dashoffset: 100; stroke-opacity: 0; }
+    40% { stroke-opacity: 0.44; }
+    49%, 89% { stroke-dashoffset: 0; stroke-opacity: 0.36; }
+    97%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+  }
+  @keyframes vn-lane-brazil {
+    0%, 40% { stroke-dashoffset: 100; stroke-opacity: 0; }
+    42% { stroke-opacity: 0.42; }
+    54%, 89% { stroke-dashoffset: 0; stroke-opacity: 0.34; }
+    97%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; }
+  }
+
+  @keyframes vn-packet-usa {
+    0%, 32% { stroke-dashoffset: 14; stroke-opacity: 0; }
+    34% { stroke-opacity: 0.95; }
+    47% { stroke-dashoffset: -100; stroke-opacity: 0.95; }
+    49%, 100% { stroke-dashoffset: -100; stroke-opacity: 0; }
+  }
+  @keyframes vn-packet-china {
+    0%, 33% { stroke-dashoffset: 14; stroke-opacity: 0; }
+    35% { stroke-opacity: 0.95; }
+    44% { stroke-dashoffset: -100; stroke-opacity: 0.95; }
+    46%, 100% { stroke-dashoffset: -100; stroke-opacity: 0; }
+  }
+  @keyframes vn-packet-sydney {
+    0%, 35% { stroke-dashoffset: 14; stroke-opacity: 0; }
+    37% { stroke-opacity: 0.95; }
+    49% { stroke-dashoffset: -100; stroke-opacity: 0.95; }
+    51%, 100% { stroke-dashoffset: -100; stroke-opacity: 0; }
+  }
+  @keyframes vn-packet-europe {
+    0%, 37% { stroke-dashoffset: 14; stroke-opacity: 0; }
+    39% { stroke-opacity: 0.95; }
+    51% { stroke-dashoffset: -100; stroke-opacity: 0.95; }
+    53%, 100% { stroke-dashoffset: -100; stroke-opacity: 0; }
+  }
+  @keyframes vn-packet-dubai {
+    0%, 38% { stroke-dashoffset: 14; stroke-opacity: 0; }
+    40% { stroke-opacity: 0.95; }
+    49% { stroke-dashoffset: -100; stroke-opacity: 0.95; }
+    51%, 100% { stroke-dashoffset: -100; stroke-opacity: 0; }
+  }
+  @keyframes vn-packet-brazil {
+    0%, 40% { stroke-dashoffset: 14; stroke-opacity: 0; }
+    42% { stroke-opacity: 0.95; }
+    54% { stroke-dashoffset: -100; stroke-opacity: 0.95; }
+    56%, 100% { stroke-dashoffset: -100; stroke-opacity: 0; }
+  }
+
+  @keyframes vn-flood-r {
+    0%, 54% { r: 0px; }
+    83%, 94% { r: 96px; }
+    100% { r: 0px; }
+  }
+
+  @keyframes vn-flood-opacity {
+    0%, 54% { opacity: 0.96; }
+    83%, 91% { opacity: 0.94; }
+    98%, 100% { opacity: 0; }
+  }
+
+  @keyframes vn-aura-pulse {
+    0% { opacity: 0; }
+    5%, 52% { opacity: 0.5; }
+    58%, 82% { opacity: 0.9; }
+    96%, 100% { opacity: 0; }
+  }
+
+  @keyframes vn-wave-r-1 {
+    0%, 53% { r: 0px; stroke-opacity: 0; }
+    55% { r: 2px; stroke-opacity: 0.65; }
+    83% { r: 96px; stroke-opacity: 0.1; }
+    87%, 100% { r: 99px; stroke-opacity: 0; }
+  }
+
+  @keyframes vn-wave-r-2 {
+    0%, 56% { r: 0px; stroke-opacity: 0; }
+    58% { r: 2px; stroke-opacity: 0.4; }
+    86% { r: 96px; stroke-opacity: 0.06; }
+    90%, 100% { r: 99px; stroke-opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vn-hub,
+    .vn-hub-ring,
+    .vn-lane-path,
+    .vn-packet-path,
+    .vn-flood-circle,
+    .vn-flood-group,
+    .vn-origin-aura,
+    .vn-wave-ring-1,
+    .vn-wave-ring-2,
+    .vn-hud-dot {
+      animation: none !important;
+    }
+    .vn-hub { opacity: 1; transform: scale(1); }
+    .vn-lane-path { stroke-dashoffset: 0; stroke-opacity: 0.4; }
+    .vn-flood-circle { r: 96px; }
+    .vn-flood-group { opacity: 0.85; }
+  }
+</style>
